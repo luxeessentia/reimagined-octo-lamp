@@ -1,0 +1,27 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orders & Returns — Luxe Essentials</title><link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div id="site-header"></div>
+<main class="container">
+  <h1>Track Order</h1>
+  <form id="trackForm">
+    <input id="trackId" placeholder="Order ID (e.g., LX12345)" style="width:100%;padding:8px;margin-bottom:8px">
+    <input id="trackEmail" type="email" placeholder="Email used at checkout" style="width:100%;padding:8px;margin-bottom:8px">
+    <button class="btn" type="submit">Track</button>
+  </form>
+  <div id="trackResult" style="margin-top:12px"></div>
+
+  <h2 style="margin-top:18px">Request Return</h2>
+  <form id="returnForm">
+    <input placeholder="Order ID" style="width:100%;padding:8px;margin-bottom:8px">
+    <textarea placeholder="Reason for return" style="width:100%;padding:8px;margin-bottom:8px"></textarea>
+    <button class="btn" type="submit">Submit Return Request</button>
+  </form>
+</main>
+<div id="site-footer"></div>
+<script>
+document.getElementById("trackForm")?.addEventListener("submit", e=>{
+  e.preventDefault();
+  document.getElementById("trackResult").innerText = "Order found — Status: Processing. (Demo)";
+});
+document.getElementById("returnForm")?.addEventListener("submit", e=>{ e.preventDefault(); alert("Return request submitted. We will email you."); });
+</script>
+</body></html>

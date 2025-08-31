@@ -1,0 +1,16 @@
+﻿{
+  "name": "luxe-essentials",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "serve .",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "stripe": "^12.0.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  }
+}

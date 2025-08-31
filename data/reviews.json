@@ -1,0 +1,5 @@
+﻿[
+  {"id":"r1","product_id":"bag_001","name":"Anna","rating":5,"review":"Beautiful bag — the leather is soft and the stitching is perfect.","created_at":"2024-08-01T12:00:00Z","source":"mercari"},
+  {"id":"r2","product_id":"tech_002","name":"Marcus","rating":4,"review":"Great case, sleek design.","created_at":"2024-07-15T09:30:00Z","source":"mercari"},
+  {"id":"r3","product_id":"clothing_001","name":"Rachel","rating":5,"review":"Perfect fit and really soft material!","created_at":"2024-06-21T18:12:00Z","source":"mercari"}
+]

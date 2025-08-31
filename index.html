@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxe Essentials</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head><body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Elevated essentials — minimal, luxe, made for daily life</h1>
+        <p>Handmade bags, refined tech accessories, and curated custom collections.</p>
+        <a class="btn" href="/shop.html">Shop Now</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=900&auto=format&fit=crop" alt="Hero" style="width:420px;border-radius:12px">
+    </section>
+
+    <section style="margin-top:12px">
+      <h3>Featured</h3>
+      <div id="featured-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/assets/js/site.js"></script>
+  <script>
+    // populate featured from products.json
+    (async ()=>{
+      const res = await fetch("/products.json"); const products = await res.json();
+      const featured = document.getElementById("featured-grid");
+      products.slice(0,8).forEach(p=>{
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `<img src="${p.images[0]}" alt="${p.title}"><h4>${p.title}</h4><div class="price">$${(p.price_cents/100).toFixed(2)}</div>
+          <div style="margin-top:8px"><a class="btn secondary" href="/product.html?id=${encodeURIComponent(p.id)}">View</a> <button class="btn" data-add="${p.id}">Add to Cart</button></div>`;
+        featured.appendChild(el);
+      });
+    })();
+  </script>
+</body></html>

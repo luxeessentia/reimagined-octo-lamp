@@ -1,0 +1,24 @@
+﻿{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "**/*.html", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/shop/?$", "dest": "/shop.html" },
+    { "src": "/product/?$", "dest": "/product.html" },
+    { "src": "/reviews/?$", "dest": "/reviews.html" },
+    { "src": "/about/?$", "dest": "/about.html" },
+    { "src": "/contact/?$", "dest": "/contact.html" },
+    { "src": "/faq/?$", "dest": "/faq.html" },
+    { "src": "/login/?$", "dest": "/login.html" },
+    { "src": "/register/?$", "dest": "/register.html" },
+    { "src": "/orders/?$", "dest": "/orders.html" },
+    { "src": "/returns/?$", "dest": "/returns.html" },
+    { "src": "/cart/?$", "dest": "/cart.html" },
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/assets/(.*)", "dest": "/assets/$1" }
+  ]
+}

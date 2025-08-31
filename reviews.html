@@ -1,0 +1,34 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews — Luxe Essentials</title>
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+  <div id="site-header"></div>
+  <main class="container">
+    <h1>Customer Reviews</h1>
+    <div id="all-reviews"></div>
+    <h2>Leave a review</h2>
+    <form id="globalReview">
+      <input id="g-name" placeholder="Your name" style="width:100%;padding:8px;margin-bottom:8px">
+      <select id="g-rating" style="width:100%;padding:8px;margin-bottom:8px"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option></select>
+      <textarea id="g-text" placeholder="Your review" style="width:100%;padding:8px;margin-bottom:8px"></textarea>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </main>
+  <div id="site-footer"></div>
+  <script>
+    // small script to load all reviews
+    async function loadAll(){
+      const r = await fetch("/api/reviews");
+      const j = await r.json();
+      const wrap = document.getElementById("all-reviews");
+      wrap.innerHTML = "";
+      if(!j.ok){ wrap.innerHTML = "<p>No reviews.</p>"; return; }
+      j.data.forEach(rv=>{
+        const d = document.createElement("div"); d.style.borderBottom="1px solid #eee"; d.style.padding="10px 0";
+        const when = new Date(rv.created_at).toLocaleDateString();
+        d.innerHTML = `<strong>${rv.name}</strong> — ${"⭐".repeat(rv.rating)}<div>${rv.review}</div><div style="font-size:12px;color:#888">${when}</div>`;
+        wrap.appendChild(d);
+      });
+    }
+    document.addEventListener("DOMContentLoaded",()=>{ loadAll(); document.getElementById("globalReview")?.addEventListener("submit", async e=>{ e.preventDefault(); const payload={name:document.getElementById("g-name").value,rating:Number(document.getElementById("g-rating").value),review:document.getElementById("g-text").value}; const res=await fetch("/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); const j=await res.json(); if(j.ok){ alert("Thanks!"); loadAll(); } else alert("Error"); }); });
+  </script>
+</body></html>

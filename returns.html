@@ -1,0 +1,13 @@
+﻿<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Return Request — Luxe Essentials</title><link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<div id="site-header"></div>
+<main class="container">
+  <h1>Request a Return</h1>
+  <form id="singleReturn">
+    <input placeholder="Order ID" style="width:100%;padding:8px;margin-bottom:8px">
+    <textarea placeholder="Reason" style="width:100%;padding:8px;margin-bottom:8px"></textarea>
+    <button class="btn" type="submit">Submit</button>
+  </form>
+</main>
+<div id="site-footer"></div>
+<script>document.getElementById("singleReturn")?.addEventListener("submit", e=>{ e.preventDefault(); alert("Return request submitted (demo)."); });</script>
+</body></html>
